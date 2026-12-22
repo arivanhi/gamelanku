@@ -112,9 +112,9 @@
     const hint = $("cam-csi-hint");
 
     if (st.running) {
-      if (st.active_backend === "libcamera") {
+      if (st.active_backend === "libcamera" || st.active_backend === "csi_imx219") {
         bdg.className = "badge badge-green";
-        bdg.textContent = `IMX219 CSI · ${st.active_camera || "libcamera"}`;
+        bdg.textContent = `${st.active_camera || "Sony IMX219 CSI"}`;
       } else if (st.active_backend === "v4l2") {
         bdg.className = "badge badge-green";
         bdg.textContent = `USB · ${st.active_camera || "V4L2"}`;

@@ -19,6 +19,7 @@ import mmap
 import os
 import re
 import select
+import subprocess
 import sys
 import tempfile
 import threading
@@ -67,6 +68,31 @@ WB_PRESET_GAINS = {
     "fluorescent": (0.94, 1.06, 1.14),
     "indoor": (0.88, 1.00, 1.22),
 }
+
+# Tuned linear Bayer R/B gains for Sony IMX219 raw sensor
+IMX219_WB_PRESETS = {
+    "daylight": (1.65, 1.35),
+    "cloudy": (1.95, 1.15),
+    "tungsten": (1.15, 2.05),
+    "fluorescent": (1.45, 1.65),
+    "indoor": (1.35, 1.75),
+}
+
+IMX219_CCM = np.array(
+    [
+        [1.55, -0.45, -0.10],
+        [-0.22, 1.42, -0.20],
+        [-0.08, -0.52, 1.60],
+    ],
+    dtype=np.float32,
+)
+
+# Precomputed sRGB 2.2 LUT for fast raw-linear -> sRGB conversion
+_SRGB_GAMMA_LUT = np.clip(
+    np.round(((np.arange(256, dtype=np.float32) / 255.0) ** (1.0 / 2.2)) * 255.0),
+    0,
+    255,
+).astype(np.uint8)
 
 DEFAULT_CAMERA_SETTINGS: dict[str, Any] = {
     "source": "auto",          # auto | libcamera | v4l2 | test_pattern
@@ -405,6 +431,68 @@ def generate_test_pattern_rgb(width: int, height: int, frame_idx: int) -> np.nda
     return img
 
 
+def _detect_rp1_csi_imx219() -> list[dict[str, Any]]:
+    """Detect Sony IMX219 CSI sensors on Raspberry Pi 5 rp1-cfe Media Controller (Ubuntu 24.04 kernel 6.8)."""
+    found: list[dict[str, Any]] = []
+    for mpath in sorted(glob.glob("/sys/bus/media/devices/media*")):
+        mname = os.path.basename(mpath)
+        try:
+            with open(os.path.join(mpath, "model"), "r", encoding="utf-8") as f:
+                model = f.read().strip()
+        except OSError:
+            continue
+        if model != "rp1-cfe":
+            continue
+        mdev = f"/dev/{mname}"
+        try:
+            res = subprocess.run(
+                ["media-ctl", "-d", mdev, "-p"],
+                capture_output=True,
+                text=True,
+                timeout=4,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if res.returncode != 0 or "imx219" not in res.stdout.lower():
+            continue
+
+        sensor_entity = ""
+        subdev = ""
+        ch0_entity = ""
+        video_dev = ""
+        cur_entity = ""
+        for line in res.stdout.splitlines():
+            em = re.match(r"^- entity \d+:\s+(.+?)\s+\(", line.strip())
+            if em:
+                cur_entity = em.group(1).strip()
+                continue
+            dm = re.search(r"device node name\s+(/dev/\S+)", line)
+            if dm and cur_entity:
+                node = dm.group(1).strip()
+                if "imx219" in cur_entity.lower():
+                    sensor_entity = cur_entity
+                    subdev = node
+                elif cur_entity in ("rp1-cfe-csi2_ch0", "rp1-cfe-csi2-ch0"):
+                    ch0_entity = cur_entity
+                    video_dev = node
+
+        if sensor_entity and subdev and ch0_entity and video_dev:
+            vm = re.search(r"video(\d+)$", video_dev)
+            if vm:
+                slot = "CAM0" if "10-0010" in sensor_entity else ("CAM1" if "11-0010" in sensor_entity else "CSI")
+                found.append({
+                    "media": mdev,
+                    "sensor_entity": sensor_entity,
+                    "subdev": subdev,
+                    "ch0_entity": ch0_entity,
+                    "video_dev": video_dev,
+                    "video_index": int(vm.group(1)),
+                    "model": f"Sony IMX219 ({slot})",
+                })
+    return found
+
+
 def _detect_v4l2_usb_devices() -> list[dict[str, Any]]:
     """Detect real USB/capture V4L2 video nodes sorted numerically, skipping RPi 5 internal nodes."""
     found: list[dict[str, Any]] = []
@@ -457,7 +545,7 @@ class CameraManager:
         self._latest_hw_applied: set[str] = set()
         self._last_activity = time.time()
         self._stream_clients = 0
-        self._detected: dict[str, Any] = {"libcamera": [], "v4l2": []}
+        self._detected: dict[str, Any] = {"libcamera": [], "csi_imx219": [], "v4l2": []}
         self._libcamera_cm: Any = None
         self.rescan_cameras()
 
@@ -514,9 +602,10 @@ class CameraManager:
                 with self._lock:
                     self._last_error = f"libcamera scan: {exc}"
 
+        csi_list = _detect_rp1_csi_imx219()
         v4l_list = _detect_v4l2_usb_devices()
         with self._lock:
-            self._detected = {"libcamera": lc_list, "v4l2": v4l_list}
+            self._detected = {"libcamera": lc_list, "csi_imx219": csi_list, "v4l2": v4l_list}
             return copy.deepcopy(self._detected)
 
     def _resolve_backend(self) -> tuple[str, str]:
@@ -526,13 +615,18 @@ class CameraManager:
         if src == "libcamera":
             if self._detected["libcamera"]:
                 return "libcamera", self._detected["libcamera"][0]["model"]
+            if self._detected.get("csi_imx219") and cv2 is not None:
+                return "csi_imx219", self._detected["csi_imx219"][0]["model"]
             return "test_pattern", "Pola Uji (IMX219 CSI belum terdeteksi)"
         if src == "v4l2":
             if self._detected["v4l2"] and cv2 is not None:
                 return "v4l2", self._detected["v4l2"][0]["name"]
             return "test_pattern", "Pola Uji (Kamera USB belum terdeteksi)"
+        # auto priority: libcamera -> csi_imx219 (RPi 5 Ubuntu 24.04 native CSI) -> v4l2 USB -> test_pattern
         if self._detected["libcamera"]:
             return "libcamera", self._detected["libcamera"][0]["model"]
+        if self._detected.get("csi_imx219") and cv2 is not None:
+            return "csi_imx219", self._detected["csi_imx219"][0]["model"]
         if self._detected["v4l2"] and cv2 is not None:
             return "v4l2", self._detected["v4l2"][0]["name"]
         return "test_pattern", "Pola Uji (Colok Sony IMX219 CSI / USB)"
@@ -623,6 +717,8 @@ class CameraManager:
         try:
             if backend == "libcamera":
                 self._run_libcamera_loop(stop_evt)
+            elif backend == "csi_imx219":
+                self._run_csi_imx219_loop(stop_evt)
             elif backend == "v4l2":
                 self._run_v4l2_loop(stop_evt)
             else:
@@ -659,6 +755,196 @@ class CameraManager:
                 self._fps = round(0.7 * self._fps + 0.3 * (1.0 / dt), 1) if self._fps > 0 else round(1.0 / dt, 1)
             wait = max(0.02, 0.1 - (time.time() - t0))
             stop_evt.wait(wait)
+
+    def _set_imx219_hw_exposure(self, subdev: str, exp_lines: int, ag_reg: int, dg_reg: int) -> None:
+        exp_c = max(4, min(3500, int(exp_lines)))
+        ag_c = max(0, min(232, int(ag_reg)))
+        dg_c = max(256, min(2048, int(dg_reg)))
+        try:
+            subprocess.run(
+                ["v4l2-ctl", "-d", subdev, f"--set-ctrl=exposure={exp_c},analogue_gain={ag_c},digital_gain={dg_c}"],
+                capture_output=True,
+                timeout=2,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+    def _run_csi_imx219_loop(self, stop_evt: threading.Event) -> None:
+        """Native RPi 5 rp1-cfe raw SRGGB8 Sony IMX219 capture + real-time ISP (AE, AWB, CCM, sRGB)."""
+        if cv2 is None or not self._detected.get("csi_imx219"):
+            self._run_test_pattern_loop(stop_evt)
+            return
+
+        cam_info = self._detected["csi_imx219"][0]
+        with self._lock:
+            res_key = self._settings["resolution"]
+        # Pick native distortion-free IMX219 sensor mode for each target output resolution
+        if res_key == "640x480":
+            sw, sh, out_w, out_h = 640, 480, 640, 480
+        elif res_key == "1640x1232":
+            sw, sh, out_w, out_h = 1640, 1232, 1640, 1232
+        else:
+            sw, sh, out_w, out_h = 1920, 1080, 1280, 720
+
+        media_dev = cam_info["media"]
+        sensor = cam_info["sensor_entity"]
+        subdev = cam_info["subdev"]
+        ch0 = cam_info["ch0_entity"]
+        vdev = cam_info["video_dev"]
+        vidx = int(cam_info["video_index"])
+
+        # Configure Media Controller links & raw Bayer SRGGB8 format
+        setup_cmds = [
+            ["media-ctl", "-d", media_dev, "-r"],
+            ["media-ctl", "-d", media_dev, "-l", f"'{sensor}':0 -> 'csi2':0 [1]"],
+            ["media-ctl", "-d", media_dev, "-l", f"'csi2':4 -> '{ch0}':0 [1]"],
+            ["media-ctl", "-d", media_dev, "-V", f"'{sensor}':0 [fmt:SRGGB8_1X8/{sw}x{sh} field:none]"],
+            ["media-ctl", "-d", media_dev, "-V", f"'csi2':0 [fmt:SRGGB8_1X8/{sw}x{sh} field:none]"],
+            ["media-ctl", "-d", media_dev, "-V", f"'csi2':4 [fmt:SRGGB8_1X8/{sw}x{sh} field:none]"],
+            ["v4l2-ctl", "-d", vdev, f"--set-fmt-video=width={sw},height={sh},pixelformat=RGGB"],
+        ]
+        for cmd in setup_cmds:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=4, check=False)
+            if res.returncode != 0:
+                raise RuntimeError(f"Setup pipeline IMX219 gagal ({' '.join(cmd[:3])}): {res.stderr.strip()}")
+
+        # Initial exposure state (comfortable indoor default)
+        exp_lines = 1200.0
+        ag_reg = 180.0
+        dg_reg = 320.0
+        last_hw = (-1, -1, -1)
+        self._set_imx219_hw_exposure(subdev, int(exp_lines), int(ag_reg), int(dg_reg))
+        last_hw = (int(exp_lines), int(ag_reg), int(dg_reg))
+
+        awb_r, awb_b = 1.55, 1.35
+
+        cap = cv2.VideoCapture(vidx, cv2.CAP_V4L2)
+        if not cap.isOpened():
+            raise RuntimeError(f"Gagal membuka {vdev} untuk Sony IMX219.")
+        cap.set(cv2.CAP_PROP_CONVERT_RGB, 0)
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"RGGB"))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, sw)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, sh)
+
+        try:
+            frame_count = 0
+            t_prev = time.time()
+            while not stop_evt.is_set():
+                if self._should_idle_stop():
+                    break
+                ok, frame = cap.read()
+                if not ok or frame is None:
+                    stop_evt.wait(0.03)
+                    continue
+
+                raw = frame.reshape(-1)
+                stride = len(raw) // sh
+                if stride < sw:
+                    continue
+                bayer = raw[: sh * stride].reshape((sh, stride))[:, :sw]
+
+                with self._lock:
+                    cfg = copy.deepcopy(self._settings)
+
+                # 1. Subtract Sony IMX219 8-bit black level (16) & demosaic V4L2 SRGGB8 -> RGB
+                bl = np.clip(bayer.astype(np.int16) - 16, 0, 239).astype(np.uint8)
+                rgb_u8 = cv2.cvtColor(bl, cv2.COLOR_BayerBG2RGB)
+                if (sw, sh) != (out_w, out_h):
+                    rgb_u8 = cv2.resize(rgb_u8, (out_w, out_h), interpolation=cv2.INTER_AREA)
+
+                # 2. Hardware Exposure Control (Auto Exposure closed-loop OR Manual Shutter/Gain)
+                frame_count += 1
+                if frame_count % 3 == 1:
+                    if cfg.get("ae_enable", True):
+                        ev = float(cfg.get("exposure_ev", 0.0))
+                        target_lin = max(14.0, min(145.0, 52.0 * (2.0 ** (ev * 0.65))))
+                        # Measure green channel luma on central 70% region
+                        cy0, cy1 = int(out_h * 0.15), int(out_h * 0.85)
+                        cx0, cx1 = int(out_w * 0.15), int(out_w * 0.85)
+                        cur_lin = float(rgb_u8[cy0:cy1, cx0:cx1, 1].mean()) * (255.0 / 239.0) + 1.0
+                        ratio = target_lin / cur_lin
+                        if abs(ratio - 1.0) > 0.10:
+                            # Damped step for smooth flicker-free AE
+                            step = max(0.70, min(1.45, 1.0 + (ratio - 1.0) * 0.45))
+                            # Total exposure proxy = exp_lines * analog_gain * digital_gain
+                            cur_ag_mult = 256.0 / max(24.0, 256.0 - ag_reg)
+                            cur_dg_mult = dg_reg / 256.0
+                            total = max(20.0, min(42000.0, exp_lines * cur_ag_mult * cur_dg_mult * step))
+                            # Allocate to exposure first (up to 1650 lines ~31 ms), then analogue gain, then digital gain
+                            if total <= 1650.0:
+                                exp_lines = max(20.0, total)
+                                ag_reg = 0.0
+                                dg_reg = 256.0
+                            elif total <= 1650.0 * 9.5:
+                                exp_lines = 1650.0
+                                need_ag = total / 1650.0
+                                ag_reg = max(0.0, min(232.0, 256.0 - (256.0 / need_ag)))
+                                dg_reg = 256.0
+                            else:
+                                exp_lines = 1650.0
+                                ag_reg = 232.0
+                                need_dg = total / (1650.0 * (256.0 / 24.0))
+                                dg_reg = max(256.0, min(1536.0, 256.0 * need_dg))
+                        want = (int(round(exp_lines)), int(round(ag_reg)), int(round(dg_reg)))
+                    else:
+                        # Manual shutter & ISO gain directly on IMX219 sensor!
+                        exp_us = float(cfg.get("exposure_us", 15000))
+                        man_exp = max(4, min(3500, int(round(exp_us / 18.9))))
+                        gain = max(1.0, min(16.0, float(cfg.get("analogue_gain", 2.0))))
+                        ag_part = min(gain, 10.5)
+                        dg_part = max(1.0, gain / 10.5)
+                        man_ag = max(0, min(232, int(round(256.0 - (256.0 / ag_part)))))
+                        man_dg = max(256, min(1536, int(round(256.0 * dg_part))))
+                        want = (man_exp, man_ag, man_dg)
+
+                    if (
+                        abs(want[0] - last_hw[0]) >= max(8, int(last_hw[0] * 0.04))
+                        or abs(want[1] - last_hw[1]) >= 4
+                        or abs(want[2] - last_hw[2]) >= 16
+                    ):
+                        self._set_imx219_hw_exposure(subdev, want[0], want[1], want[2])
+                        last_hw = want
+
+                # 3. White Balance (Auto Gray-World / Presets / Custom R & B Gain) + CCM + sRGB 2.2
+                rgb_f = rgb_u8.astype(np.float32) * (255.0 / 239.0)
+                wb_mode = cfg.get("wb_mode", "auto")
+                if wb_mode == "custom":
+                    r_g = float(cfg.get("wb_red", 1.8))
+                    b_g = float(cfg.get("wb_blue", 1.6))
+                elif wb_mode in IMX219_WB_PRESETS:
+                    r_g, b_g = IMX219_WB_PRESETS[wb_mode]
+                else:
+                    # Auto Gray-World damped AWB (using non-saturated pixels for stability)
+                    sub = rgb_f[::4, ::4, :]
+                    mask = (sub[:, :, 1] > 12.0) & (sub[:, :, 1] < 235.0)
+                    if int(mask.sum()) > 100:
+                        rm = float(sub[:, :, 0][mask].mean()) + 1.0
+                        gm = float(sub[:, :, 1][mask].mean()) + 1.0
+                        bm = float(sub[:, :, 2][mask].mean()) + 1.0
+                        tr = max(0.95, min(2.6, gm / rm))
+                        tb = max(0.95, min(2.6, gm / bm))
+                        awb_r = 0.85 * awb_r + 0.15 * tr
+                        awb_b = 0.85 * awb_b + 0.15 * tb
+                    r_g, b_g = awb_r, awb_b
+
+                rgb_f[:, :, 0] *= r_g
+                rgb_f[:, :, 2] *= b_g
+                rgb_f = np.tensordot(rgb_f, IMX219_CCM.T, axes=1)
+                np.clip(rgb_f, 0.0, 255.0, out=rgb_f)
+                srgb = cv2.LUT(rgb_f.astype(np.uint8), _SRGB_GAMMA_LUT)
+
+                # Publish through standard Contrast / Brightness / Zoom / Pan / Flip / Gamma pipeline
+                self._publish_frame(srgb, hw_applied={"wb", "ev"})
+
+                now = time.time()
+                dt = max(0.001, now - t_prev)
+                t_prev = now
+                with self._lock:
+                    self._fps = round(0.75 * self._fps + 0.25 * (1.0 / dt), 1) if self._fps > 0 else round(1.0 / dt, 1)
+                stop_evt.wait(0.015)
+        finally:
+            cap.release()
 
     def _run_v4l2_loop(self, stop_evt: threading.Event) -> None:
         if cv2 is None or not self._detected["v4l2"]:
@@ -1173,6 +1459,12 @@ class CameraManager:
         photo_count = self._quick_photo_count()
         lc_avail = self._get_libcamera_module() is not None
         with self._lock:
+            has_csi = bool(self._detected["libcamera"] or self._detected.get("csi_imx219"))
+            csi_label = (
+                self._detected["libcamera"][0]["model"]
+                if self._detected["libcamera"]
+                else (self._detected["csi_imx219"][0]["model"] if self._detected.get("csi_imx219") else "")
+            )
             return {
                 "running": self._running,
                 "active_backend": self._active_backend,
@@ -1186,8 +1478,8 @@ class CameraManager:
                 "photo_count": photo_count,
                 "last_error": self._last_error,
                 "csi_hint": (
-                    "Kamera Sony IMX219 CSI terdeteksi dan siap!"
-                    if self._detected["libcamera"]
-                    else "Belum ada kamera IMX219 terdeteksi. Saat kabel pita CSI dicolok (matikan RPi dulu), tambahkan 'dtoverlay=imx219,cam0' (atau cam1) di /boot/firmware/config.txt lalu reboot. Sementara itu Mode Pola Uji aktif untuk mencoba semua pengaturan & download."
+                    f"Kamera {csi_label} terdeteksi & siap untuk live preview, pengaturan WB/Contrast/Cahaya/Zoom/Gamma, dan tangkap foto!"
+                    if has_csi
+                    else "Belum ada kamera IMX219 terdeteksi. Saat kabel pita CSI dicolok (matikan RPi dulu), tambahkan 'dtoverlay=imx219,cam0' (CAM0) atau 'dtoverlay=imx219' (CAM1) di /boot/firmware/config.txt lalu reboot."
                 ),
             }

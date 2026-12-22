@@ -56,9 +56,9 @@ http://<IP_RASPI>:8080
 
 ### Mengaktifkan Kamera CSI Sony IMX219 saat Pertama Dipasang
 1. Matikan Raspberry Pi 5 lewat tombol **Sistem → Matikan** sebelum mencolok kabel pita CSI (konektor biru menghadap port USB/Ethernet).
-2. Setelah menyala, tambahkan overlay sesuai slot CSI yang dipakai di `/boot/firmware/config.txt`:
+2. Setelah menyala, tambahkan overlay sesuai slot CSI yang dipakai di `/boot/firmware/config.txt` (dan set `camera_auto_detect=0`):
    - Slot `CAM/DISP 0` (dekat USB/Ethernet): `dtoverlay=imx219,cam0`
-   - Slot `CAM/DISP 1` (tengah dekat HDMI): `dtoverlay=imx219,cam1`
+   - Slot `CAM/DISP 1` (tengah dekat HDMI): `dtoverlay=imx219`
 3. Reboot Raspberry Pi 5, lalu buka tab **Kamera** → tekan **Rescan**.
 
 ### Keluar ke Terminal dengan Keyboard Fisik
