@@ -1,0 +1,8 @@
+{
+  "duration_s": 24.41,
+  "keyframes": 44,
+  "max_ik_contact_error_m": 1.1631705747361534e-16,
+  "max_analytic_speed_rad_s": 2.3076923076923097,
+  "lowest_head_world_z_m": 0.034856855243313056,
+  "passed": true
+}

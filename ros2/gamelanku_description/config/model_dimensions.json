@@ -1,0 +1,203 @@
+{
+  "name": "Gamelanku - Dual Arm 8DOF - Upright Shoulders v3",
+  "status": "visualization_estimate_not_fabrication_or_control_calibration",
+  "units": "mm",
+  "robot": "two arms on one central mast; four servos per arm, eight total; user confirmed 2026-12-10",
+  "servo_order": [
+    "MX-106",
+    "MX-106",
+    "MX-64",
+    "MX-28"
+  ],
+  "base_location_mm": [
+    -180,
+    0,
+    0
+  ],
+  "mast_height_mm": 570,
+  "mast_width_mm": 95,
+  "mast_depth_mm": 50,
+  "plate_thickness_mm": 3,
+  "base_disk_diameter_mm": 230,
+  "arms": {
+    "left": {
+      "mount_origin_mm": [
+        0,
+        60,
+        600
+      ],
+      "mount_frame_rpy_rad": [
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "elbow_frame_rpy_rad": [
+        0,
+        0,
+        -1.5707963267948966
+      ]
+    },
+    "right": {
+      "mount_origin_mm": [
+        0,
+        -60,
+        600
+      ],
+      "mount_frame_rpy_rad": [
+        0,
+        0,
+        -1.5707963267948966
+      ],
+      "elbow_frame_rpy_rad": [
+        0,
+        0,
+        1.5707963267948966
+      ]
+    }
+  },
+  "shoulder_origin_in_yaw_mm": [
+    110,
+    0,
+    -20
+  ],
+  "upper_arm_length_mm": 180,
+  "forearm_length_mm": 215,
+  "mallet_tip_offset_mm": 150,
+  "display_pose_rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "ready_pose_visual_only": {
+    "left": [
+      -0.9006334796599007,
+      0.14915550057413374,
+      -0.19461377214337436,
+      1.0416612981648155
+    ],
+    "right": [
+      0.9006334844141659,
+      0.14915550069608588,
+      -0.19461376375304199,
+      1.0416612954583107
+    ]
+  },
+  "joint_names": [
+    "shoulder_swing_joint",
+    "shoulder_pitch_joint",
+    "elbow_pitch_joint",
+    "wrist_pitch_joint"
+  ],
+  "joint_axes_provisional": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "orientation_confirmation": "Top two MX106 housings upright; both forearm assemblies and their horns face viewer-right when viewed from robot front (+world Y). User confirmed 2026-12-10.",
+  "joint_limits_visualization_rad": [
+    [
+      -1.57,
+      1.57
+    ],
+    [
+      -1.5,
+      1.2
+    ],
+    [
+      -1.6,
+      1.6
+    ],
+    [
+      -1.5,
+      1.5
+    ]
+  ],
+  "joint_velocity_visual_rad_s": 2.5,
+  "servo_dimensions_mm": {
+    "MX-106": [
+      40.2,
+      65.1,
+      46.0
+    ],
+    "MX-64": [
+      40.2,
+      61.1,
+      41.0
+    ],
+    "MX-28": [
+      35.6,
+      50.6,
+      35.5
+    ]
+  },
+  "saron": {
+    "location_mm": [
+      140,
+      0,
+      0
+    ],
+    "riser_offset_mm": 120,
+    "orientation_rpy_rad": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "body_length_mm": 350,
+    "body_depth_mm": 140,
+    "bar_top_mm": 70,
+    "bar_thickness_mm": 2,
+    "bar_pitch_mm": 34,
+    "bar_count": 7,
+    "status": "schematic context from BOM; no instrument photograph supplied"
+  },
+  "saron_stand": {
+    "height_mm": 120,
+    "location_mm": [
+      140,
+      0,
+      0
+    ],
+    "orientation_rpy_rad": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "platform_size_mm": [
+      350,
+      140,
+      7
+    ],
+    "leg_size_mm": 18,
+    "status": "12 cm stand approved by user for reachable visual tapping demo"
+  },
+  "uncertainty": {
+    "upper_arm_length_mm": 25,
+    "forearm_length_mm": 35,
+    "mast_height_mm": 100,
+    "brackets_and_mallet": "estimated from photos, not suitable for manufacturing",
+    "axes": "Upright proximal motor swings about local X; shoulder, elbow and wrist about their local Y. Forearm frames rotated to place both horns toward viewer-right. Verify physical zero offsets before using hardware."
+  },
+  "sources": {
+    "MX-106": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106/",
+    "MX-64": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64/",
+    "MX-28": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/"
+  }
+}

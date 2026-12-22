@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    rate: 30
+    use_smallest_joint_limits: true
+    zeros.left_shoulder_swing_joint: 0.0
+    zeros.left_shoulder_pitch_joint: 0.0
+    zeros.left_elbow_pitch_joint: 0.0
+    zeros.left_wrist_pitch_joint: 0.0
+    zeros.right_shoulder_swing_joint: 0.0
+    zeros.right_shoulder_pitch_joint: 0.0
+    zeros.right_elbow_pitch_joint: 0.0
+    zeros.right_wrist_pitch_joint: 0.0

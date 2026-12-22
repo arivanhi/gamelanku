@@ -1,0 +1,198 @@
+{
+  "motion_test": [
+    {
+      "joint": "left_shoulder_swing_joint",
+      "axis_world_from_motion": [
+        6.145012331041725e-17,
+        1.0035566720657945,
+        0.0
+      ],
+      "expected_axis_world": [
+        6.123233995736766e-17,
+        1.0,
+        0.0
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "left_shoulder_mount_link",
+        "left_upper_arm_link",
+        "left_forearm_link",
+        "left_tool_link"
+      ],
+      "expected_moved_links": [
+        "left_shoulder_mount_link",
+        "left_upper_arm_link",
+        "left_forearm_link",
+        "left_tool_link"
+      ],
+      "restore_residual": 7.105427357601002e-15
+    },
+    {
+      "joint": "left_shoulder_pitch_joint",
+      "axis_world_from_motion": [
+        -1.0035566720657945,
+        6.145012331041725e-17,
+        0.0
+      ],
+      "expected_axis_world": [
+        -1.0,
+        6.123233995736766e-17,
+        9.434335767103473e-50
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "left_upper_arm_link",
+        "left_forearm_link",
+        "left_tool_link"
+      ],
+      "expected_moved_links": [
+        "left_upper_arm_link",
+        "left_forearm_link",
+        "left_tool_link"
+      ],
+      "restore_residual": 7.105427357601002e-15
+    },
+    {
+      "joint": "left_elbow_pitch_joint",
+      "axis_world_from_motion": [
+        2.415974807026356e-35,
+        1.0035566720657945,
+        -9.703557205145802e-37
+      ],
+      "expected_axis_world": [
+        -1.2470396389907352e-32,
+        1.0,
+        -7.418412301374843e-68
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "left_forearm_link",
+        "left_tool_link"
+      ],
+      "expected_moved_links": [
+        "left_forearm_link",
+        "left_tool_link"
+      ],
+      "restore_residual": 3.552713678800501e-15
+    },
+    {
+      "joint": "left_wrist_pitch_joint",
+      "axis_world_from_motion": [
+        -1.2410096542200922e-32,
+        1.0035566720657945,
+        -1.0014068626151233e-33
+      ],
+      "expected_axis_world": [
+        -1.2390188453110082e-32,
+        1.0,
+        -9.968908929031839e-34
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "left_tool_link"
+      ],
+      "expected_moved_links": [
+        "left_tool_link"
+      ],
+      "restore_residual": 1.0658141036401503e-14
+    },
+    {
+      "joint": "right_shoulder_swing_joint",
+      "axis_world_from_motion": [
+        6.145012331041725e-17,
+        -1.0035566720657945,
+        0.0
+      ],
+      "expected_axis_world": [
+        6.123233995736766e-17,
+        -1.0,
+        0.0
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "right_shoulder_mount_link",
+        "right_upper_arm_link",
+        "right_forearm_link",
+        "right_tool_link"
+      ],
+      "expected_moved_links": [
+        "right_shoulder_mount_link",
+        "right_upper_arm_link",
+        "right_forearm_link",
+        "right_tool_link"
+      ],
+      "restore_residual": 3.552713678800501e-15
+    },
+    {
+      "joint": "right_shoulder_pitch_joint",
+      "axis_world_from_motion": [
+        1.0035566720657945,
+        6.145012331041725e-17,
+        0.0
+      ],
+      "expected_axis_world": [
+        1.0,
+        6.123233995736766e-17,
+        9.434335767103473e-50
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "right_upper_arm_link",
+        "right_forearm_link",
+        "right_tool_link"
+      ],
+      "expected_moved_links": [
+        "right_upper_arm_link",
+        "right_forearm_link",
+        "right_tool_link"
+      ],
+      "restore_residual": 7.105427357601002e-15
+    },
+    {
+      "joint": "right_elbow_pitch_joint",
+      "axis_world_from_motion": [
+        -2.415974807026356e-35,
+        1.0035566720657945,
+        9.703557205145802e-37
+      ],
+      "expected_axis_world": [
+        1.2470396389907352e-32,
+        1.0,
+        7.418412301374843e-68
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "right_forearm_link",
+        "right_tool_link"
+      ],
+      "expected_moved_links": [
+        "right_forearm_link",
+        "right_tool_link"
+      ],
+      "restore_residual": 1.0658141036401503e-14
+    },
+    {
+      "joint": "right_wrist_pitch_joint",
+      "axis_world_from_motion": [
+        1.2410096542200922e-32,
+        1.0035566720657945,
+        1.0014068626151233e-33
+      ],
+      "expected_axis_world": [
+        1.2390188453110082e-32,
+        1.0,
+        9.968908929031839e-34
+      ],
+      "axis_dot": 1.0035566720657945,
+      "moved_links": [
+        "right_tool_link"
+      ],
+      "expected_moved_links": [
+        "right_tool_link"
+      ],
+      "restore_residual": 1.0658141036401503e-14
+    }
+  ],
+  "url": "https://students30398.autodesk360.com/g/projects/20230920676411876/data/dXJuOmFkc2sud2lwcHJvZDpmcy5mb2xkZXI6Y28uSEVFOUhGWDhSYi0tbWxJdGk1aWI5Zw/dXJuOmFkc2sud2lwcHJvZDpkbS5saW5lYWdlOjExeER5dHJJUXdtRzlVNk1OUnNYQVE",
+  "passed": true
+}

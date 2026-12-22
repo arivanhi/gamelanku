@@ -1,0 +1,150 @@
+[
+  {
+    "name": "upper_link",
+    "photo": "20261209_105225.jpg",
+    "size": [
+      1200,
+      676
+    ],
+    "servo": "MX-64",
+    "face_mm": [
+      61.1,
+      40.2
+    ],
+    "corners_px": [
+      [
+        425,
+        244
+      ],
+      [
+        632,
+        260
+      ],
+      [
+        622,
+        391
+      ],
+      [
+        420,
+        378
+      ]
+    ],
+    "points_px": [
+      [
+        464,
+        322
+      ],
+      [
+        1045,
+        337
+      ]
+    ],
+    "labels": [
+      "elbow horn",
+      "shoulder axis (estimated at open end)"
+    ],
+    "note": "MX-64 broad face; distal pivot is inferred from bracket termination.",
+    "homography_pixel_to_mm": [
+      [
+        0.2668005958839487,
+        0.009955246115072803,
+        -115.81933330275598
+      ],
+      [
+        -0.02084913461739289,
+        0.2697356791125207,
+        -56.95462349106308
+      ],
+      [
+        -7.547673449037399e-05,
+        -0.00017615784442205547,
+        1.0
+      ]
+    ],
+    "measured_span_mm": 180.9,
+    "point_coordinates_mm": [
+      [
+        12.31121271370124,
+        22.269346312639623
+      ],
+      [
+        193.02577846472747,
+        14.109417764949892
+      ]
+    ]
+  },
+  {
+    "name": "forearm_link",
+    "photo": "20261209_105250.jpg",
+    "size": [
+      1200,
+      676
+    ],
+    "servo": "MX-28",
+    "face_mm": [
+      50.6,
+      35.6
+    ],
+    "corners_px": [
+      [
+        690,
+        312
+      ],
+      [
+        793,
+        315
+      ],
+      [
+        791,
+        377
+      ],
+      [
+        690,
+        374
+      ]
+    ],
+    "points_px": [
+      [
+        280,
+        325
+      ],
+      [
+        714,
+        342
+      ]
+    ],
+    "labels": [
+      "elbow axis (fork)",
+      "wrist axis (side horn)"
+    ],
+    "note": "MX-28 front face is partly obscured by clamp. Upper-left boundary inferred; bracket/reference have a depth offset. Lower confidence.",
+    "homography_pixel_to_mm": [
+      [
+        0.4532454671241944,
+        2.6471323169300784e-16,
+        -312.7393723156942
+      ],
+      [
+        -0.015116067158971045,
+        0.5189849724580092,
+        -151.49322506720887
+      ],
+      [
+        1.697447218776728e-05,
+        -0.0002884014782809407,
+        1.0
+      ]
+    ],
+    "measured_span_mm": 215.9,
+    "point_coordinates_mm": [
+      [
+        -203.98032724445136,
+        14.208643583543303
+      ],
+      [
+        11.90810329124806,
+        16.64695001161573
+      ]
+    ]
+  }
+]

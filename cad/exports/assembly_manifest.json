@@ -1,0 +1,2760 @@
+{
+  "config": {
+    "name": "Gamelanku - Dual Arm 8DOF - Upright Shoulders v3",
+    "status": "visualization_estimate_not_fabrication_or_control_calibration",
+    "units": "mm",
+    "robot": "two arms on one central mast; four servos per arm, eight total; user confirmed 2026-12-10",
+    "servo_order": [
+      "MX-106",
+      "MX-106",
+      "MX-64",
+      "MX-28"
+    ],
+    "base_location_mm": [
+      -180,
+      0,
+      0
+    ],
+    "mast_height_mm": 570,
+    "mast_width_mm": 95,
+    "mast_depth_mm": 50,
+    "plate_thickness_mm": 3,
+    "base_disk_diameter_mm": 230,
+    "arms": {
+      "left": {
+        "mount_origin_mm": [
+          0,
+          60,
+          600
+        ],
+        "mount_frame_rpy_rad": [
+          0,
+          0,
+          1.5707963267948966
+        ],
+        "elbow_frame_rpy_rad": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "right": {
+        "mount_origin_mm": [
+          0,
+          -60,
+          600
+        ],
+        "mount_frame_rpy_rad": [
+          0,
+          0,
+          -1.5707963267948966
+        ],
+        "elbow_frame_rpy_rad": [
+          0,
+          0,
+          1.5707963267948966
+        ]
+      }
+    },
+    "shoulder_origin_in_yaw_mm": [
+      110,
+      0,
+      -20
+    ],
+    "upper_arm_length_mm": 180,
+    "forearm_length_mm": 215,
+    "mallet_tip_offset_mm": 150,
+    "display_pose_rad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ready_pose_visual_only": {
+      "left": [
+        -0.9006334796599007,
+        0.14915550057413374,
+        -0.19461377214337436,
+        1.0416612981648155
+      ],
+      "right": [
+        0.9006334844141659,
+        0.14915550069608588,
+        -0.19461376375304199,
+        1.0416612954583107
+      ]
+    },
+    "joint_names": [
+      "shoulder_swing_joint",
+      "shoulder_pitch_joint",
+      "elbow_pitch_joint",
+      "wrist_pitch_joint"
+    ],
+    "joint_axes_provisional": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "orientation_confirmation": "Top two MX106 housings upright; both forearm assemblies and their horns face viewer-right when viewed from robot front (+world Y). User confirmed 2026-12-10.",
+    "joint_limits_visualization_rad": [
+      [
+        -1.57,
+        1.57
+      ],
+      [
+        -1.5,
+        1.2
+      ],
+      [
+        -1.6,
+        1.6
+      ],
+      [
+        -1.5,
+        1.5
+      ]
+    ],
+    "joint_velocity_visual_rad_s": 2.5,
+    "servo_dimensions_mm": {
+      "MX-106": [
+        40.2,
+        65.1,
+        46.0
+      ],
+      "MX-64": [
+        40.2,
+        61.1,
+        41.0
+      ],
+      "MX-28": [
+        35.6,
+        50.6,
+        35.5
+      ]
+    },
+    "saron": {
+      "location_mm": [
+        140,
+        0,
+        0
+      ],
+      "riser_offset_mm": 120,
+      "orientation_rpy_rad": [
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "body_length_mm": 350,
+      "body_depth_mm": 140,
+      "bar_top_mm": 70,
+      "bar_thickness_mm": 2,
+      "bar_pitch_mm": 34,
+      "bar_count": 7,
+      "status": "schematic context from BOM; no instrument photograph supplied"
+    },
+    "saron_stand": {
+      "height_mm": 120,
+      "location_mm": [
+        140,
+        0,
+        0
+      ],
+      "orientation_rpy_rad": [
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "platform_size_mm": [
+        350,
+        140,
+        7
+      ],
+      "leg_size_mm": 18,
+      "status": "12 cm stand approved by user for reachable visual tapping demo"
+    },
+    "uncertainty": {
+      "upper_arm_length_mm": 25,
+      "forearm_length_mm": 35,
+      "mast_height_mm": 100,
+      "brackets_and_mallet": "estimated from photos, not suitable for manufacturing",
+      "axes": "Upright proximal motor swings about local X; shoulder, elbow and wrist about their local Y. Forearm frames rotated to place both horns toward viewer-right. Verify physical zero offsets before using hardware."
+    },
+    "sources": {
+      "MX-106": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106/",
+      "MX-64": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64/",
+      "MX-28": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/"
+    }
+  },
+  "colors": {
+    "aluminum": [
+      0.66,
+      0.7,
+      0.74,
+      1
+    ],
+    "steel": [
+      0.39,
+      0.43,
+      0.48,
+      1
+    ],
+    "black": [
+      0.035,
+      0.044,
+      0.06,
+      1
+    ],
+    "cap": [
+      0.09,
+      0.11,
+      0.14,
+      1
+    ],
+    "white": [
+      0.85,
+      0.87,
+      0.83,
+      1
+    ],
+    "wood": [
+      0.57,
+      0.34,
+      0.17,
+      1
+    ],
+    "lightwood": [
+      0.74,
+      0.55,
+      0.32,
+      1
+    ],
+    "brass": [
+      0.7,
+      0.52,
+      0.21,
+      1
+    ],
+    "felt": [
+      0.24,
+      0.1,
+      0.08,
+      1
+    ],
+    "blue": [
+      0.1,
+      0.46,
+      0.63,
+      1
+    ]
+  },
+  "body_materials": [
+    {
+      "link": "base_link",
+      "body": "Winged dark plywood plinth",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Circular mounting plate",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (4)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (5)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (6)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (7)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (8)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Base bolt (9)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Windowed upright plate",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Windowed upright plate (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Mast bridge",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Mast bridge (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Mast bridge (2)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Mast bridge (3)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Foot bracket",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Foot bracket (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Dual shoulder mounting deck",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Upright servo support riser",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 MX-106 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 MX-106 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 MX-106 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 MX-106 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "left S1 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "Upright servo support riser (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 MX-106 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 MX-106 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 MX-106 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 MX-106 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "base_link",
+      "body": "right S5 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron wooden resonator rail",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron foot",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron wooden resonator rail (1)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron foot (1)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron end block",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron end block (1)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Bar support cord",
+      "color": "felt",
+      "rgba": [
+        0.24,
+        0.1,
+        0.08,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Bar support cord (1)",
+      "color": "felt",
+      "rgba": [
+        0.24,
+        0.1,
+        0.08,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 1",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 2",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 3",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 4",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 5",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 6",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "saron_link",
+      "body": "Saron bar 7",
+      "color": "brass",
+      "rgba": [
+        0.7,
+        0.52,
+        0.21,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S1 upright shoulder output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "Upright shoulder horn flange",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "Shoulder offset C bracket",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "Shoulder offset C bracket (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "Shoulder mounting web",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 MX-106 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 MX-106 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 MX-106 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 MX-106 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_shoulder_mount_link",
+      "body": "S2 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S2 shoulder output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "Slotted side plate",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "Slotted side plate (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "Cross brace",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "Cross brace (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 MX-64 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 MX-64 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 MX-64 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 MX-64 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "S3 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_upper_arm_link",
+      "body": "Elbow orthogonal mounting adaptor",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S3 elbow output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "Slotted side plate",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "Slotted side plate (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "Cross brace",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "Cross brace (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 MX-28 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 MX-28 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 MX-28 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 MX-28 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_forearm_link",
+      "body": "S4 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "S4 wrist output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Printed mallet clamp",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Clamp cover",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Fastener",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Fastener (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Fastener (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Wooden mallet handle",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Handle collar",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Turned wooden mallet head",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Turned wooden mallet head (1)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Turned wooden mallet head (2)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Turned wooden mallet head (3)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Turned wooden mallet head (4)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Mallet turned groove",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Mallet turned groove (1)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Mallet turned groove (2)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "left_tool_link",
+      "body": "Mallet turned groove (3)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S1 upright shoulder output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "Upright shoulder horn flange",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "Shoulder offset C bracket",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "Shoulder offset C bracket (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "Shoulder mounting web",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 MX-106 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 MX-106 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 MX-106 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 MX-106 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_shoulder_mount_link",
+      "body": "S6 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S2 shoulder output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "Slotted side plate",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "Slotted side plate (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "Cross brace",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "Cross brace (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 MX-64 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 MX-64 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 MX-64 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 MX-64 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "S7 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_upper_arm_link",
+      "body": "Elbow orthogonal mounting adaptor",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S3 elbow output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "Slotted side plate",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "Slotted side plate (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "Cross brace",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "Cross brace (1)",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 MX-28 housing",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 MX-28 end cover",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 MX-28 end cover (1)",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 bearing",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 case screw",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 case screw (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 case screw (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 case screw (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 MX-28 TTL connector",
+      "color": "white",
+      "rgba": [
+        0.85,
+        0.87,
+        0.83,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 cable",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_forearm_link",
+      "body": "S8 cable (1)",
+      "color": "black",
+      "rgba": [
+        0.035,
+        0.044,
+        0.06,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "S4 wrist output horn",
+      "color": "aluminum",
+      "rgba": [
+        0.66,
+        0.7,
+        0.74,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Printed mallet clamp",
+      "color": "cap",
+      "rgba": [
+        0.09,
+        0.11,
+        0.14,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Clamp cover",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Fastener",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Fastener (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Fastener (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Wooden mallet handle",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Handle collar",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Turned wooden mallet head",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Turned wooden mallet head (1)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Turned wooden mallet head (2)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Turned wooden mallet head (3)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Turned wooden mallet head (4)",
+      "color": "lightwood",
+      "rgba": [
+        0.74,
+        0.55,
+        0.32,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Mallet turned groove",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Mallet turned groove (1)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Mallet turned groove (2)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "right_tool_link",
+      "body": "Mallet turned groove (3)",
+      "color": "wood",
+      "rgba": [
+        0.57,
+        0.34,
+        0.17,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Saron riser platform",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Saron riser leg",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Saron riser leg (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Saron riser leg (2)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Saron riser leg (3)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Riser lower cross brace",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    },
+    {
+      "link": "saron_stand_link",
+      "body": "Riser lower cross brace (1)",
+      "color": "steel",
+      "rgba": [
+        0.39,
+        0.43,
+        0.48,
+        1
+      ]
+    }
+  ],
+  "transforms_mm": {
+    "base_link": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -180.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "left_shoulder_mount_link": [
+      [
+        1.71862035607813e-16,
+        -0.9999999999999875,
+        0.0,
+        -180.0
+      ],
+      [
+        1.0000000000000213,
+        1.2962472503880758e-15,
+        -3.2654913836381246e-16,
+        59.999999999999396
+      ],
+      [
+        -1.9308544001566803e-19,
+        3.265183262657345e-15,
+        0.9999999999999897,
+        600.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "left_upper_arm_link": [
+      [
+        1.0819486402325682e-15,
+        -1.0000000000000042,
+        5.588411677859284e-15,
+        -179.99999999999903
+      ],
+      [
+        1.0000000000000235,
+        8.973019561929715e-16,
+        1.1756934647366689e-14,
+        170.0000000000019
+      ],
+      [
+        2.113357825239991e-20,
+        3.292938838272974e-15,
+        0.9999999999999777,
+        580.000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "left_forearm_link": [
+      [
+        1.0000000000000224,
+        -4.854743201171009e-16,
+        6.466615437572543e-15,
+        -180.00000000000014
+      ],
+      [
+        -1.3236300798161488e-15,
+        1.0000000000000437,
+        1.2572395268738182e-14,
+        169.9999999999993
+      ],
+      [
+        -3.293155678707471e-15,
+        -2.607667639769728e-18,
+        1.0000000000000082,
+        400.0000000000051
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "left_tool_link": [
+      [
+        0.9999999999999767,
+        -2.5740382604207013e-15,
+        5.0337338464157e-15,
+        -180.00000000000142
+      ],
+      [
+        -5.40514166578309e-15,
+        1.0000000000000167,
+        1.0312264955222695e-14,
+        169.99999999999713
+      ],
+      [
+        -3.292938838272974e-15,
+        -6.252903080790834e-18,
+        0.9999999999999875,
+        185.00000000000318
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "right_shoulder_mount_link": [
+      [
+        5.542383425781509e-16,
+        0.999999999999994,
+        -4.336808689942018e-19,
+        -179.99999999999997
+      ],
+      [
+        -1.000000000000023,
+        3.76928954649092e-16,
+        9.604904411748899e-16,
+        -59.99999999999942
+      ],
+      [
+        -8.604586714870702e-19,
+        -3.704935663817466e-15,
+        0.9999999999999886,
+        600.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "right_upper_arm_link": [
+      [
+        4.128605680194012e-15,
+        1.0000000000000147,
+        -5.30001389997814e-15,
+        -180.00000000000125
+      ],
+      [
+        -1.0000000000000373,
+        -3.04083829473581e-16,
+        -1.2361934207005658e-14,
+        -170.00000000000148
+      ],
+      [
+        -9.290522686985516e-19,
+        -3.775625645463521e-15,
+        0.9999999999999926,
+        580.0000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "right_forearm_link": [
+      [
+        1.000000000000035,
+        -2.112831237411017e-15,
+        7.21102864920109e-15,
+        -180.0000000000003
+      ],
+      [
+        2.3588723982086893e-15,
+        1.0000000000000442,
+        -1.2603142886408122e-14,
+        -169.99999999999932
+      ],
+      [
+        -3.7754088050290235e-15,
+        4.340375238849966e-18,
+        1.0000000000000122,
+        400.00000000000136
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "right_tool_link": [
+      [
+        0.9999999999999623,
+        2.574266303668818e-16,
+        8.808058449272238e-16,
+        -180.000000000002
+      ],
+      [
+        6.971259697997993e-15,
+        1.0000000000000269,
+        -1.2370076392202865e-14,
+        -169.99999999999633
+      ],
+      [
+        -3.7754088050290235e-15,
+        8.477259830818445e-18,
+        0.9999999999999876,
+        184.99999999999872
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "saron_link": [
+      [
+        6.123233995736766e-17,
+        -1.0,
+        0.0,
+        140.0
+      ],
+      [
+        1.0,
+        6.123233995736766e-17,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "saron_stand_link": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        140.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "component_body_counts": {
+    "base_link": 45,
+    "saron_link": 15,
+    "left_shoulder_mount_link": 16,
+    "left_upper_arm_link": 17,
+    "left_forearm_link": 16,
+    "left_tool_link": 17,
+    "right_shoulder_mount_link": 16,
+    "right_upper_arm_link": 17,
+    "right_forearm_link": 16,
+    "right_tool_link": 17,
+    "saron_stand_link": 7
+  },
+  "fusion_joint_count": 10
+}

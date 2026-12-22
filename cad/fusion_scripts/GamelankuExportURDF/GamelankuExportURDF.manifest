@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Gamelanku project",
+  "description": {"": "Export actual Fusion joint frames, colored meshes and the ROS2 URDF package."},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

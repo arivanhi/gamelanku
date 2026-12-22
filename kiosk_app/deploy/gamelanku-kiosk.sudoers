@@ -1,0 +1,5 @@
+# Allow the local kiosk backend (bound strictly to 127.0.0.1:8080) to reboot,
+# power off, or restart kiosk/ROS services without a password.
+# Wi-Fi (nmcli) is authorized via polkit (/etc/polkit-1/rules.d/50-gamelanku-nm.rules)
+# and vcgencmd runs via the `video` group, avoiding sudo log spam.
+gamelanku ALL=(root) NOPASSWD: /usr/bin/systemctl reboot, /usr/bin/systemctl poweroff, /usr/bin/systemctl restart gamelanku-kiosk.service, /usr/bin/systemctl restart gamelanku-ros.service

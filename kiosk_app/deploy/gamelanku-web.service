@@ -1,0 +1,24 @@
+[Unit]
+Description=Gamelanku Kiosk Local Web, Wi-Fi & ROS 2 Bridge API Server
+After=network.target NetworkManager.service gamelanku-ros.service
+Wants=NetworkManager.service gamelanku-ros.service
+
+[Service]
+Type=simple
+User=gamelanku
+Group=gamelanku
+SupplementaryGroups=dialout audio video render
+WorkingDirectory=/home/gamelanku/kiosk_app
+Environment=GAMELANKU_WEB_HOST=0.0.0.0
+Environment=GAMELANKU_WEB_PORT=8080
+Environment=GAMELANKU_WIFI_IFACE=wlan0
+Environment=ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+Environment=ROS_DOMAIN_ID=42
+Environment=PYTHONPATH=/opt/ros/jazzy/lib/python3/dist-packages
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && [ -f /home/gamelanku/gamelanku_ws/install/setup.bash ] && source /home/gamelanku/gamelanku_ws/install/setup.bash; exec /usr/bin/python3 /home/gamelanku/kiosk_app/server.py'
+Restart=always
+RestartSec=2
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

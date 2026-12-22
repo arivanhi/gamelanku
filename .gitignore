@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Large third-party installers & duplicate archives
+*.exe
+*.msi
+ros2/*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+
+# Runtime local configs, captured photos & credentials
+gamelanku_captures/
+*.env
+.env*
+askpass.*
+git_askpass.*

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.8)
+project(gamelanku_description)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes launch rviz config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/gamelanku_motion.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/motion_common.py DESTINATION lib/${PROJECT_NAME})
+install(FILES README.md DESTINATION share/${PROJECT_NAME})
+ament_package()

@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="gamelanku_dual_arm">
+  <!--Photo reconstruction: 2 arms x 4 DOF. Estimated lengths. Meters/radians.-->
+  <!--No inertias or hardware controller: RViz visualization only.-->
+  <link name="world" />
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/base_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.009" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.115" length="0.018000000000000002" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.294" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.095 0.552" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="saron_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/saron_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.35 0.14 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="saron_stand_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/saron_stand_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.06" rpy="0 0 0" />
+      <geometry>
+        <box size="0.35 0.14 0.12" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shoulder_mount_link">
+    <visual>
+      <origin xyz="-3.29544206e-18 1.07277727e-17 -1.95929483e-17" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/left_shoulder_mount_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.055 1.07277727e-17 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.112 0.06 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_upper_arm_link">
+    <visual>
+      <origin xyz="-4.49468457e-19 8.53326319e-18 1.04586368e-16" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/left_upper_arm_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-4.49468457e-19 8.53326319e-18 -0.09" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.058 0.21" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_forearm_link">
+    <visual>
+      <origin xyz="1.20328494e-17 3.07558372e-18 -2.58843052e-17" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/left_forearm_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="1.20328494e-17 3.07558372e-18 -0.1075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.043 0.05 0.235" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_tool_link">
+    <visual>
+      <origin xyz="2.62444662e-17 -9.67468566e-18 -1.34098941e-17" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/left_tool_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="2.62444662e-17 -9.67468566e-18 -0.048" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.008" length="0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="2.62444662e-17 -9.67468566e-18 -0.136" rpy="0 0 0" />
+      <geometry>
+        <box size="0.084 0.028 0.028" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shoulder_mount_link">
+    <visual>
+      <origin xyz="-3.13466221e-18 3.03800649e-17 5.34709385e-17" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/right_shoulder_mount_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.055 3.03800649e-17 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.112 0.06 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_upper_arm_link">
+    <visual>
+      <origin xyz="5.71266887e-18 -9.89300955e-19 -1.64115454e-16" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/right_upper_arm_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="5.71266887e-18 -9.89300955e-19 -0.09" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.058 0.21" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_forearm_link">
+    <visual>
+      <origin xyz="3.96288777e-18 -6.53228579e-18 1.18818654e-17" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/right_forearm_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="3.96288777e-18 -6.53228579e-18 -0.1075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.043 0.05 0.235" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_tool_link">
+    <visual>
+      <origin xyz="3.81436427e-18 1.07426508e-17 1.47764149e-18" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://gamelanku_description/meshes/right_tool_link.dae" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="3.81436427e-18 1.07426508e-17 -0.048" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.008" length="0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="3.81436427e-18 1.07426508e-17 -0.136" rpy="0 0 0" />
+      <geometry>
+        <box size="0.084 0.028 0.028" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin xyz="-0.18 0 0" rpy="0 -0 0" />
+  </joint>
+  <joint name="left_shoulder_swing_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="left_shoulder_mount_link" />
+    <origin xyz="0 0.06 0.6" rpy="3.26518326e-15 1.9308544e-19 1.57079633" />
+    <axis xyz="1 1.12438521e-15 -3.26742224e-16" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.5699999999993148" upper="1.5699999999993148" effort="1" velocity="2.5" />
+  </joint>
+  <joint name="left_shoulder_pitch_joint" type="revolute">
+    <parent link="left_shoulder_mount_link" />
+    <child link="left_upper_arm_link" />
+    <origin xyz="0.11 -8.83433842e-16 -0.02" rpy="3.29293884e-15 3.26528005e-16 2.1429861e-16" />
+    <axis xyz="-1.84646684e-16 1 -2.29547284e-15" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.49999999999959" upper="1.2000000000000213" effort="1" velocity="2.5" />
+  </joint>
+  <joint name="left_elbow_pitch_joint" type="revolute">
+    <parent link="left_upper_arm_link" />
+    <child link="left_forearm_link" />
+    <origin xyz="-2.60947738e-15 5.26027297e-16 -0.18" rpy="1.1754327e-14 -2.295256e-15 -1.57079633" />
+    <axis xyz="-1.8091044e-15 1 1.25697876e-14" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.5999999999994463" upper="1.5999999999994463" effort="1" velocity="2.5" />
+  </joint>
+  <joint name="left_wrist_pitch_joint" type="revolute">
+    <parent link="left_forearm_link" />
+    <child link="left_tool_link" />
+    <origin xyz="-5.56695158e-16 -2.16129867e-15 -0.215" rpy="1.25661424e-14 -3.1736766e-15 -5.89061599e-15" />
+    <axis xyz="-7.97917993e-15 1 1.03060121e-14" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.49999999999959" upper="1.49999999999959" effort="1" velocity="2.5" />
+  </joint>
+  <link name="left_mallet_tip" />
+  <joint name="left_mallet_tip_fixed" type="fixed">
+    <parent link="left_tool_link" />
+    <child link="left_mallet_tip" />
+    <origin xyz="2.62444662e-17 -9.67468566e-18 -0.15" rpy="0 0 0" />
+  </joint>
+  <joint name="right_shoulder_swing_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="right_shoulder_mount_link" />
+    <origin xyz="2.77555756e-17 -0.06 0.6" rpy="-3.70493566e-15 8.60458671e-19 -1.57079633" />
+    <axis xyz="1 1.77309388e-16 -9.613509e-16" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.5699999999993148" upper="1.5699999999993148" effort="1" velocity="2.5" />
+  </joint>
+  <joint name="right_shoulder_pitch_joint" type="revolute">
+    <parent link="right_shoulder_mount_link" />
+    <child link="right_upper_arm_link" />
+    <origin xyz="0.11 -1.24149546e-15 -0.02" rpy="-3.77605933e-15 9.61419493e-16 3.75167673e-15" />
+    <axis xyz="4.43268951e-15 1 -9.07563955e-15" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.49999999999959" upper="1.2000000000000213" effort="1" velocity="2.5" />
+  </joint>
+  <joint name="right_elbow_pitch_joint" type="revolute">
+    <parent link="right_upper_arm_link" />
+    <child link="right_forearm_link" />
+    <origin xyz="-2.159055e-15 1.59455731e-15 -0.18" rpy="-1.23575938e-14 9.07542271e-15 1.57079633" />
+    <axis xyz="2.46041161e-16 1 -1.25988025e-14" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.5999999999994463" upper="1.5999999999994463" effort="1" velocity="2.5" />
+  </joint>
+  <joint name="right_wrist_pitch_joint" type="revolute">
+    <parent link="right_forearm_link" />
+    <child link="right_tool_link" />
+    <origin xyz="-8.49658756e-16 2.9901367e-15 -0.215" rpy="-1.25946656e-14 -3.43561984e-15 4.85842846e-15" />
+    <axis xyz="7.22868633e-15 1 -1.23615991e-14" />
+    <!--Bounds and effort/velocity are visualization placeholders, not hardware limits.-->
+    <limit lower="-1.49999999999959" upper="1.49999999999959" effort="1" velocity="2.5" />
+  </joint>
+  <link name="right_mallet_tip" />
+  <joint name="right_mallet_tip_fixed" type="fixed">
+    <parent link="right_tool_link" />
+    <child link="right_mallet_tip" />
+    <origin xyz="3.81436427e-18 1.07426508e-17 -0.15" rpy="0 0 0" />
+  </joint>
+  <joint name="saron_fixed_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="saron_link" />
+    <origin xyz="0.32 0 0" rpy="0 -0 1.57079633" />
+  </joint>
+  <joint name="saron_stand_fixed_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="saron_stand_link" />
+    <origin xyz="0.32 0 0" rpy="0 -0 1.57079633" />
+  </joint>
+</robot>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GAMELANKU — Panel Kontrol Robot Gamelan</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Status Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="19" width="24" height="4.5" rx="1.5" fill="currentColor" opacity="0.35"/>
+            <rect x="3" y="6" width="3.5" height="12" rx="1.2" fill="currentColor"/>
+            <rect x="8.2" y="7.5" width="3.5" height="10.5" rx="1.2" fill="currentColor"/>
+            <rect x="13.4" y="9" width="3.5" height="9" rx="1.2" fill="currentColor"/>
+            <rect x="18.6" y="10.5" width="3.5" height="7.5" rx="1.2" fill="currentColor"/>
+            <circle cx="23.5" cy="6.5" r="2.2" fill="#f3c969"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GAMELANKU</span>
+          <span class="brand-sub">Robot Gamelan Dua Lengan</span>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <button class="btn-estop" id="btn-estop" title="Emergency Stop — Putus Torsi Semua Servo">E-STOP</button>
+        <button class="pill pill-btn" id="pill-wifi" title="Pengaturan Wi-Fi">
+          <span class="dot dot-muted" id="pill-wifi-dot"></span>
+          <span id="pill-wifi-text">Memeriksa Wi-Fi...</span>
+        </button>
+        <div class="pill pill-mono" id="pill-ip" title="Alamat IP untuk SSH">IP: —</div>
+        <div class="pill pill-mono" id="pill-metrics">—°C · —%</div>
+        <div class="pill pill-clock" id="pill-clock">--:--</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Touch Navigation Rail -->
+      <nav class="rail" aria-label="Menu Utama">
+        <button class="rail-btn active" data-tab="home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          <span>Robot 3D</span>
+        </button>
+
+        <button class="rail-btn" data-tab="teaching">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5" cy="18" r="2.5"/>
+            <circle cx="12" cy="6" r="2.5"/>
+            <circle cx="19" cy="14" r="2.5"/>
+            <path d="M6.8 16L10.6 8.2M13.8 7.8L17.4 12.2"/>
+          </svg>
+          <span>Teaching</span>
+        </button>
+
+        <button class="rail-btn" data-tab="camera">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span>Kamera</span>
+        </button>
+
+        <button class="rail-btn" data-tab="devices">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v8M14 2v8"/>
+            <path d="M8 10h8v4a4 4 0 0 1-8 0v-4z"/>
+            <path d="M12 18v4"/>
+          </svg>
+          <span>Perangkat</span>
+        </button>
+
+        <button class="rail-btn" data-tab="wifi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <circle cx="12" cy="20" r="1" fill="currentColor"/>
+          </svg>
+          <span>Wi-Fi</span>
+        </button>
+
+        <button class="rail-btn" data-tab="system">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Sistem</span>
+        </button>
+
+        <div class="rail-spacer"></div>
+
+        <button class="rail-btn rail-btn-subtle" id="btn-reload" title="Muat Ulang Tampilan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Segarkan</span>
+        </button>
+      </nav>
+
+      <!-- Main Scrollable Content -->
+      <main class="content">
+        <div class="estop-banner hidden" id="estop-banner">
+          <span><strong>E-STOP AKTIF:</strong> Torsi seluruh servo (ID 1–8) telah diputus.</span>
+          <button class="btn btn-sm btn-outline" id="btn-clear-estop">Reset E-Stop</button>
+        </div>
+
+        <!-- TAB: WI-FI -->
+        <section class="panel" id="tab-wifi">
+          <!-- Active Connection Banner -->
+          <div class="card active-wifi-card">
+            <div class="active-wifi-left">
+              <div class="active-icon" id="active-wifi-icon"></div>
+              <div class="active-info">
+                <div class="active-title-row">
+                  <span class="active-ssid" id="active-ssid">Belum terhubung</span>
+                  <span class="badge badge-muted" id="active-state-badge">Terputus</span>
+                </div>
+                <div class="active-meta" id="active-meta">Pilih jaringan Wi-Fi di bawah untuk menghubungkan Raspberry Pi 5.</div>
+              </div>
+            </div>
+            <div class="active-wifi-actions">
+              <label class="switch" title="Aktifkan/Matikan Wi-Fi">
+                <input type="checkbox" id="wifi-radio-toggle" checked />
+                <span class="slider"></span>
+              </label>
+              <button class="btn btn-outline btn-danger-text hidden" id="btn-disconnect">Putuskan</button>
+              <button class="btn btn-primary" id="btn-scan">
+                <svg class="spin-icon" id="scan-spinner" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                <span>Pindai</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-tabs & Hidden Wi-Fi button -->
+          <div class="toolbar">
+            <div class="segmented">
+              <button class="seg-btn active" data-wifi-view="available">Tersedia <span class="count" id="count-available">0</span></button>
+              <button class="seg-btn" data-wifi-view="saved">Tersimpan <span class="count" id="count-saved">0</span></button>
+            </div>
+            <button class="btn btn-outline" id="btn-hidden-wifi">+ Jaringan Tersembunyi</button>
+          </div>
+
+          <!-- Network List -->
+          <div class="wifi-list" id="wifi-list">
+            <div class="empty-state">Memindai jaringan Wi-Fi di sekitar...</div>
+          </div>
+        </section>
+
+        <!-- TAB: ROBOT 3D & 8-SERVO CONTROL (ROS 2 Jazzy) -->
+        <section class="panel active" id="tab-home">
+          <div class="robot-split">
+            <!-- Left: 3D Viewport + Saron Zone Footer -->
+            <div class="robot-left">
+              <div class="viewport-card">
+                <div class="viewport-hud-top">
+                  <div class="hud-badges">
+                    <span class="badge badge-gold" id="robot-mode-badge">SIMULASI</span>
+                    <span class="badge badge-muted" id="robot-ros-badge">ROS 2: ...</span>
+                  </div>
+                  <div class="cam-btns">
+                    <button class="cam-btn" data-cam="front">Depan</button>
+                    <button class="cam-btn active" data-cam="iso">Iso</button>
+                    <button class="cam-btn" data-cam="side">Samping</button>
+                    <button class="cam-btn" data-cam="zoom-in">+</button>
+                    <button class="cam-btn" data-cam="zoom-out">−</button>
+                  </div>
+                </div>
+                <div class="viewport-host" id="home-3d-host">
+                  <div class="viewport-canvas" id="robot-3d-viewport">
+                    <div class="empty-state">Memuat model 3D robot 8-DOF...</div>
+                  </div>
+                </div>
+                <div class="viewport-hud-bottom">
+                  <span class="hud-hint" id="robot-info-line">Geser 1 jari: putar · 2 jari: zoom</span>
+                  <div class="saron-mini-map" title="Zona Bilah Saron 7 Nada">
+                    <span class="sm-tag sm-l">Kiri: 1·2·3</span>
+                    <span class="sm-tag sm-r">Kanan: 4·5·6·7</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Mode, Torque, Presets & 8-Servo Sliders -->
+            <div class="robot-right">
+              <div class="card ctrl-top-card">
+                <div class="ctrl-row">
+                  <div class="segmented seg-compact">
+                    <button class="seg-btn active" id="btn-mode-sim" data-robot-mode="sim">Simulasi</button>
+                    <button class="seg-btn" id="btn-mode-live" data-robot-mode="live">Live Robot</button>
+                  </div>
+                  <button class="btn btn-sm btn-torque-off" id="btn-torque">Torque: OFF</button>
+                </div>
+
+                <div class="ctrl-row">
+                  <button class="btn btn-sm btn-outline" id="btn-pose-home">Home (θ₀)</button>
+                  <button class="btn btn-sm btn-outline" id="btn-pose-ready">Ready</button>
+                  <button class="btn btn-sm btn-primary" id="btn-demo-toggle">Demo 3D</button>
+                  <div class="speed-group" title="Kecepatan Servo (Profile Velocity)">
+                    <button class="spd-btn active" data-speed="25">Pelan</button>
+                    <button class="spd-btn" data-speed="45">Sedang</button>
+                    <button class="spd-btn" data-speed="80">Cepat</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card ctrl-joints-card">
+                <div class="subtab-bar">
+                  <button class="subtab-btn active" data-arm-tab="left">Kiri (ID 1–4)</button>
+                  <button class="subtab-btn" data-arm-tab="right">Kanan (ID 5–8)</button>
+                  <button class="subtab-btn" data-arm-tab="status">Status Servo</button>
+                </div>
+
+                <div class="arm-pane active" id="arm-pane-left"></div>
+                <div class="arm-pane" id="arm-pane-right"></div>
+                <div class="arm-pane" id="arm-pane-status">
+                  <div class="servo-status-list" id="servo-status-list">
+                    <div class="empty-state">Menunggu telemetri ROS 2...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: TEACHING POSISI (ALA DOBOT / ROBOT INDUSTRI) -->
+        <section class="panel" id="tab-teaching">
+          <div class="teach-toolbar card">
+            <div class="teach-prog-group">
+              <label class="dev-label" for="teach-prog-select">Program:</label>
+              <select class="dev-select teach-select" id="teach-prog-select"></select>
+              <button class="btn btn-sm btn-outline" id="btn-teach-new">+ Baru</button>
+              <button class="btn btn-sm btn-outline" id="btn-teach-dup" title="Duplikat Program">Duplikat</button>
+              <button class="btn btn-sm btn-outline btn-danger-text" id="btn-teach-del-prog" title="Hapus Program">Hapus</button>
+            </div>
+            <div class="teach-prog-group">
+              <span class="badge badge-gold" id="teach-mode-pill">SIMULASI</span>
+              <button class="btn btn-sm btn-outline" id="btn-teach-export">Ekspor JSON</button>
+              <button class="btn btn-sm btn-outline" id="btn-teach-import">Impor JSON</button>
+              <input type="file" id="teach-import-file" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+
+          <div class="teach-split">
+            <!-- Left: Shared 3D View + Free-Drive / Jog + Record Point -->
+            <div class="teach-left">
+              <div class="card teach-view-card">
+                <div class="teach-view-head">
+                  <button class="btn btn-sm btn-outline" id="btn-teach-freedrive" title="Matikan Torsi agar lengan bisa digerakkan manual dengan tangan">Tangan Bebas (Torque OFF)</button>
+                  <button class="btn btn-sm btn-outline" id="btn-teach-home">Home (θ₀)</button>
+                </div>
+                <div class="viewport-host teach-3d-host" id="teach-3d-host"></div>
+              </div>
+
+              <div class="card teach-jog-card">
+                <div class="teach-jog-row">
+                  <select class="dev-select teach-select" id="teach-jog-joint"></select>
+                  <span class="mono teach-jog-val" id="teach-jog-val">0.0°</span>
+                </div>
+                <div class="teach-jog-btns">
+                  <button class="step-btn teach-jog-btn" data-tjog="-5">−5°</button>
+                  <button class="step-btn teach-jog-btn" data-tjog="-1">−1°</button>
+                  <button class="step-btn teach-jog-btn" data-tjog="1">+1°</button>
+                  <button class="step-btn teach-jog-btn" data-tjog="5">+5°</button>
+                </div>
+              </div>
+
+              <div class="card teach-record-card">
+                <div class="teach-rec-inputs">
+                  <input type="text" class="teach-input" id="teach-pt-name" placeholder="Nama titik (mis. B1 Hover)" maxlength="64" />
+                  <input type="number" class="teach-num" id="teach-pt-speed" value="30" min="10" max="120" title="Kecepatan (10–120)" />
+                  <input type="number" class="teach-num" id="teach-pt-delay" value="350" min="0" max="30000" step="50" title="Jeda (ms)" />
+                </div>
+                <div class="teach-chips" id="teach-label-chips"></div>
+                <button class="btn btn-primary btn-sm teach-record-btn" id="btn-teach-record">+ Rekam Posisi Sekarang</button>
+              </div>
+            </div>
+
+            <!-- Right: Playback Bar + Waypoint List -->
+            <div class="teach-right">
+              <div class="card teach-pb-card">
+                <div class="teach-pb-row">
+                  <button class="btn btn-sm btn-outline" id="btn-teach-prev" title="Langkah Sebelumnya">⏮ Prev</button>
+                  <button class="btn btn-sm btn-primary" id="btn-teach-play">▶ Play</button>
+                  <button class="btn btn-sm btn-outline" id="btn-teach-pause" disabled>⏸ Pause</button>
+                  <button class="btn btn-sm btn-outline btn-danger-text" id="btn-teach-stop" disabled>■ Stop</button>
+                  <button class="btn btn-sm btn-outline" id="btn-teach-next" title="Langkah Berikutnya">Next ⏭</button>
+                  <label class="teach-loop-chk"><input type="checkbox" id="teach-loop" /> Loop</label>
+                </div>
+                <div class="teach-pb-status" id="teach-pb-status">Siap — Rekam posisi dengan Tangan Bebas (Live) atau Jog/Slider.</div>
+              </div>
+
+              <div class="card teach-list-card">
+                <div class="teach-list-head">
+                  <strong>Daftar Titik (<span id="teach-pt-count">0</span>)</strong>
+                  <span class="dev-footnote" id="teach-save-hint">Tersimpan otomatis</span>
+                </div>
+                <div class="teach-point-list" id="teach-point-list">
+                  <div class="empty-state">Belum ada titik posisi tersimpan.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: KAMERA SONY IMX219 (UJI COBA & DOWNLOAD GAMBAR) -->
+        <section class="panel" id="tab-camera">
+          <div class="cam-split">
+            <!-- Left: Live Preview + Capture + Gallery -->
+            <div class="cam-left">
+              <div class="card cam-preview-card">
+                <div class="cam-preview-head">
+                  <div class="hud-badges">
+                    <span class="badge badge-gold" id="cam-backend-badge">IDLE</span>
+                    <span class="badge badge-muted mono" id="cam-fps-badge">0 FPS</span>
+                    <span class="badge badge-muted mono" id="cam-lan-badge">LAN :8080</span>
+                  </div>
+                  <div class="cam-head-actions">
+                    <button class="btn btn-sm btn-primary" id="btn-cam-toggle">Mulai Preview</button>
+                    <button class="btn btn-sm btn-outline" id="btn-cam-rescan">Rescan</button>
+                  </div>
+                </div>
+
+                <div class="cam-stage" id="cam-stage">
+                  <img id="cam-stream-img" class="hidden" alt="Preview Kamera Sony IMX219" />
+                  <div class="empty-state" id="cam-placeholder">Tekan "Mulai Preview" untuk membuka kamera Sony IMX219 / Pola Uji.</div>
+                </div>
+
+                <div class="cam-capture-bar">
+                  <input type="text" class="teach-input" id="cam-cap-label" placeholder="Label foto opsional (mis. saron_b1)" maxlength="24" />
+                  <button class="btn btn-primary btn-sm" id="btn-cam-capture">📷 Tangkap Foto</button>
+                  <button class="btn btn-outline btn-sm" id="btn-cam-snap-dl">⬇ Snapshot JPG</button>
+                </div>
+                <div class="dev-footnote cam-hint-line" id="cam-csi-hint">Memeriksa kamera Sony IMX219...</div>
+              </div>
+
+              <div class="card cam-gallery-card">
+                <div class="teach-list-head">
+                  <strong>Galeri Foto (<span id="cam-photo-count">0</span>)</strong>
+                  <div class="cam-head-actions">
+                    <a class="btn btn-sm btn-outline" id="btn-cam-zip" href="/api/camera/photos/download_all.zip" download>⬇ Download Semua (.ZIP)</a>
+                    <button class="btn btn-sm btn-outline" id="btn-cam-refresh-photos">Segarkan</button>
+                  </div>
+                </div>
+                <div class="cam-gallery-grid" id="cam-photo-gallery">
+                  <div class="empty-state">Belum ada foto ditangkap.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Real-Time Image Controls (WB, Contrast, Cahaya, Zoom, Gamma) -->
+            <div class="cam-right">
+              <div class="card cam-ctrl-card">
+                <div class="teach-list-head">
+                  <strong>Pengaturan Kamera (IMX219)</strong>
+                  <button class="btn btn-xs btn-outline" id="btn-cam-reset">Reset Default</button>
+                </div>
+
+                <div class="cam-ctrl-scroll">
+                  <div class="cam-two-col">
+                    <div class="dev-field">
+                      <label class="dev-label" for="cam-source">Sumber Kamera</label>
+                      <select class="dev-select cam-select" id="cam-source">
+                        <option value="auto">Otomatis (IMX219 → USB → Uji)</option>
+                        <option value="libcamera">Sony IMX219 (CSI libcamera)</option>
+                        <option value="v4l2">USB Webcam (V4L2)</option>
+                        <option value="test_pattern">Pola Uji Kalibrasi</option>
+                      </select>
+                    </div>
+                    <div class="dev-field">
+                      <label class="dev-label" for="cam-resolution">Resolusi</label>
+                      <select class="dev-select cam-select" id="cam-resolution">
+                        <option value="640x480">640 × 480 (Cepat)</option>
+                        <option value="1280x720" selected>1280 × 720 (HD)</option>
+                        <option value="1640x1232">1640 × 1232 (IMX219 Full FOV)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- White Balance -->
+                  <div class="cam-group">
+                    <div class="cam-group-head">
+                      <span>White Balance (WB)</span>
+                      <select class="dev-select cam-select-inline" id="cam-wb-mode">
+                        <option value="auto">Auto</option>
+                        <option value="daylight">Daylight</option>
+                        <option value="cloudy">Cloudy</option>
+                        <option value="tungsten">Tungsten</option>
+                        <option value="fluorescent">Fluorescent</option>
+                        <option value="indoor">Indoor</option>
+                        <option value="custom">Custom Manual (R/B)</option>
+                      </select>
+                    </div>
+                    <div class="cam-wb-manual hidden" id="cam-wb-manual-box">
+                      <div class="cam-slider-row">
+                        <span>WB Red Gain</span>
+                        <input type="range" class="joint-slider" id="cam-wb-red" min="0.5" max="4.0" step="0.05" value="1.8" />
+                        <span class="mono cam-val" id="cam-wb-red-val">1.80</span>
+                      </div>
+                      <div class="cam-slider-row">
+                        <span>WB Blue Gain</span>
+                        <input type="range" class="joint-slider" id="cam-wb-blue" min="0.5" max="4.0" step="0.05" value="1.6" />
+                        <span class="mono cam-val" id="cam-wb-blue-val">1.60</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Contrast & Gamma -->
+                  <div class="cam-group">
+                    <div class="cam-slider-row">
+                      <span>Contrast</span>
+                      <input type="range" class="joint-slider" id="cam-contrast" min="0.0" max="2.0" step="0.05" value="1.0" />
+                      <span class="mono cam-val" id="cam-contrast-val">1.00</span>
+                    </div>
+                    <div class="cam-slider-row">
+                      <span>Gamma</span>
+                      <input type="range" class="joint-slider" id="cam-gamma" min="0.4" max="2.5" step="0.05" value="1.0" />
+                      <span class="mono cam-val" id="cam-gamma-val">1.00</span>
+                    </div>
+                  </div>
+
+                  <!-- Cahaya (Brightness & Exposure) -->
+                  <div class="cam-group">
+                    <div class="cam-group-head">
+                      <span>Cahaya &amp; Exposure</span>
+                      <label class="teach-loop-chk"><input type="checkbox" id="cam-ae-enable" checked /> Auto Exposure</label>
+                    </div>
+                    <div class="cam-slider-row">
+                      <span>Brightness</span>
+                      <input type="range" class="joint-slider" id="cam-brightness" min="-1.0" max="1.0" step="0.05" value="0.0" />
+                      <span class="mono cam-val" id="cam-brightness-val">0.00</span>
+                    </div>
+                    <div class="cam-slider-row">
+                      <span>Exposure EV</span>
+                      <input type="range" class="joint-slider" id="cam-ev" min="-2.0" max="2.0" step="0.1" value="0.0" />
+                      <span class="mono cam-val" id="cam-ev-val">0.0</span>
+                    </div>
+                    <div class="cam-manual-exp hidden" id="cam-manual-exp-box">
+                      <div class="cam-slider-row">
+                        <span>Shutter (µs)</span>
+                        <input type="range" class="joint-slider" id="cam-exp-us" min="500" max="100000" step="500" value="15000" />
+                        <span class="mono cam-val" id="cam-exp-us-val">15000</span>
+                      </div>
+                      <div class="cam-slider-row">
+                        <span>Gain (ISO)</span>
+                        <input type="range" class="joint-slider" id="cam-gain" min="1.0" max="16.0" step="0.25" value="2.0" />
+                        <span class="mono cam-val" id="cam-gain-val">2.00</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Digital Zoom & Pan -->
+                  <div class="cam-group">
+                    <div class="cam-slider-row">
+                      <span>Zoom Digital</span>
+                      <input type="range" class="joint-slider" id="cam-zoom" min="1.0" max="4.0" step="0.1" value="1.0" />
+                      <span class="mono cam-val" id="cam-zoom-val">1.0×</span>
+                    </div>
+                    <div class="cam-slider-row">
+                      <span>Geser X (Pan)</span>
+                      <input type="range" class="joint-slider" id="cam-pan-x" min="-1.0" max="1.0" step="0.05" value="0.0" />
+                      <span class="mono cam-val" id="cam-pan-x-val">0.00</span>
+                    </div>
+                    <div class="cam-slider-row">
+                      <span>Geser Y (Pan)</span>
+                      <input type="range" class="joint-slider" id="cam-pan-y" min="-1.0" max="1.0" step="0.05" value="0.0" />
+                      <span class="mono cam-val" id="cam-pan-y-val">0.00</span>
+                    </div>
+                    <div class="cam-flip-row">
+                      <label class="teach-loop-chk"><input type="checkbox" id="cam-hflip" /> Flip Horizontal</label>
+                      <label class="teach-loop-chk"><input type="checkbox" id="cam-vflip" /> Flip Vertikal</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PERANGKAT USB (OpenRB-150 & Sound Card) -->
+        <section class="panel" id="tab-devices">
+          <div class="grid-2 devices-grid">
+            <!-- OpenRB-150 USB Serial -->
+            <div class="card dev-card">
+              <div class="section-head">
+                <div>
+                  <h2>OpenRB-150 (USB Serial)</h2>
+                  <p class="dev-sub">Jembatan TTL 1 Mbps ke 8 servo (4× MX-106, 2× MX-64, 2× MX-28)</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-refresh-usb">Pindai USB</button>
+              </div>
+
+              <div class="dev-list" id="serial-port-list">
+                <div class="empty-state">Memindai port USB serial...</div>
+              </div>
+
+              <div class="dev-form-row">
+                <label class="dev-label">Baudrate</label>
+                <div class="segmented seg-compact">
+                  <button class="seg-btn active" data-baud="1000000">1 Mbps</button>
+                  <button class="seg-btn" data-baud="57600">57600</button>
+                </div>
+              </div>
+
+              <div class="dev-actions">
+                <button class="btn btn-primary btn-sm" id="btn-openrb-connect">Simpan &amp; Hubungkan</button>
+                <button class="btn btn-outline btn-danger-text btn-sm hidden" id="btn-openrb-disconnect">Putuskan</button>
+                <button class="btn btn-outline btn-sm" id="btn-openrb-scan">Scan ID 1–8</button>
+              </div>
+
+              <div class="id-chip-row" id="openrb-id-chips"></div>
+              <div class="dev-footnote" id="openrb-conn-msg">Status: Belum terhubung</div>
+            </div>
+
+            <!-- USB Sound Card (ALSA) -->
+            <div class="card dev-card">
+              <div class="section-head">
+                <div>
+                  <h2>USB Sound Card (ALSA)</h2>
+                  <p class="dev-sub">Input piezo kendang (Korg CM-300 → Teyun Q12 IN 2 HI-Z)</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-refresh-audio">Pindai Audio</button>
+              </div>
+
+              <div class="dev-field">
+                <label class="dev-label" for="select-audio-in">Input (Mikrofon / Capture)</label>
+                <select class="dev-select" id="select-audio-in"></select>
+              </div>
+
+              <div class="dev-field">
+                <label class="dev-label" for="select-audio-out">Output (Speaker / Playback)</label>
+                <select class="dev-select" id="select-audio-out"></select>
+              </div>
+
+              <div class="dev-actions">
+                <button class="btn btn-primary btn-sm" id="btn-audio-save">Simpan Audio</button>
+                <button class="btn btn-outline btn-sm" id="btn-audio-monitor">Uji Level Input</button>
+              </div>
+
+              <div class="vu-box">
+                <div class="vu-head">
+                  <span>Level Sinyal Input (VU Meter)</span>
+                  <strong class="mono" id="vu-readout">— dB</strong>
+                </div>
+                <div class="vu-track"><div class="vu-fill" id="vu-bar"></div></div>
+                <div class="dev-footnote" id="audio-status-msg">Tekan "Uji Level Input" setelah mencolok USB Sound Card.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SYSTEM -->
+        <section class="panel" id="tab-system">
+          <div class="alert-banner hidden" id="power-warning"></div>
+
+          <div class="grid-2">
+            <div class="card info-card">
+              <h2>Informasi Perangkat</h2>
+              <dl class="kv">
+                <dt>Hostname</dt><dd id="sys-host">—</dd>
+                <dt>IP Wi-Fi (wlan0)</dt><dd id="sys-wifi-ip" class="mono">—</dd>
+                <dt>Gateway</dt><dd id="sys-gw" class="mono">—</dd>
+                <dt>IP LAN (eth0)</dt><dd id="sys-eth-ip" class="mono">—</dd>
+                <dt>MAC Address</dt><dd id="sys-mac" class="mono">—</dd>
+                <dt>Waktu Aktif</dt><dd id="sys-uptime">—</dd>
+                <dt>Status Daya (vcgencmd)</dt><dd id="sys-throttled" class="mono">—</dd>
+                <dt>ROS 2 &amp; SSH</dt><dd id="sys-ros-ssh" class="mono">—</dd>
+              </dl>
+            </div>
+
+            <div class="card info-card">
+              <h2>Sumber Daya (RPi 5B 4 GB)</h2>
+              <div class="meter-group">
+                <div class="meter-label"><span>RAM Terpakai</span><strong id="sys-ram-text">—</strong></div>
+                <div class="meter"><div class="meter-fill" id="sys-ram-bar"></div></div>
+              </div>
+              <div class="meter-group">
+                <div class="meter-label"><span>ZRAM / Swap</span><strong id="sys-swap-text">—</strong></div>
+                <div class="meter"><div class="meter-fill meter-cool" id="sys-swap-bar"></div></div>
+              </div>
+              <div class="meter-group">
+                <div class="meter-label"><span>Penyimpanan (/)</span><strong id="sys-disk-text">—</strong></div>
+                <div class="meter"><div class="meter-fill meter-gold" id="sys-disk-bar"></div></div>
+              </div>
+              <div class="meter-group">
+                <div class="meter-label"><span>Suhu CPU</span><strong id="sys-temp-text">—</strong></div>
+                <div class="meter"><div class="meter-fill meter-temp" id="sys-temp-bar"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card power-card">
+            <div class="power-text">
+              <h2>Kontrol Daya & Kiosk</h2>
+              <p>Gunakan tombol Matikan sebelum mencabut listrik PLN agar penyimpanan Raspberry Pi 5 tetap aman.</p>
+            </div>
+            <div class="power-actions">
+              <button class="btn btn-outline" data-power="restart_ros">Restart ROS 2</button>
+              <button class="btn btn-outline" data-power="restart_kiosk">Mulai Ulang Kiosk</button>
+              <button class="btn btn-warn" data-power="reboot">Reboot</button>
+              <button class="btn btn-danger" data-power="poweroff">Matikan</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Wi-Fi Connect Modal (with built-in touch QWERTY keyboard) -->
+  <div class="modal-backdrop hidden" id="connect-modal" role="dialog" aria-modal="true">
+    <div class="connect-sheet">
+      <div class="connect-top">
+        <div class="connect-header">
+          <div>
+            <h3 id="modal-title">Hubungkan Wi-Fi</h3>
+            <span class="modal-sub" id="modal-sub">WPA2</span>
+          </div>
+          <div class="connect-header-actions">
+            <button class="btn btn-outline btn-danger-text hidden" id="modal-forget-btn">Lupakan</button>
+            <button class="btn btn-outline" id="modal-cancel-btn">Batal</button>
+            <button class="btn btn-primary" id="modal-submit-btn">Hubungkan</button>
+          </div>
+        </div>
+
+        <div class="input-stack">
+          <div class="field hidden" id="field-ssid">
+            <label for="input-ssid">SSID</label>
+            <input type="text" id="input-ssid" placeholder="Nama jaringan Wi-Fi" autocomplete="off" spellcheck="false" />
+            <button class="field-btn" data-clear="input-ssid" title="Hapus">✕</button>
+          </div>
+          <div class="field" id="field-password">
+            <label for="input-password">Sandi</label>
+            <input type="password" id="input-password" placeholder="Masukkan sandi Wi-Fi (min. 8 karakter)" autocomplete="off" spellcheck="false" />
+            <button class="field-btn" id="btn-toggle-pw" title="Tampilkan sandi">Lihat</button>
+            <button class="field-btn" data-clear="input-password" title="Hapus">✕</button>
+          </div>
+        </div>
+
+        <div class="modal-status hidden" id="modal-status"></div>
+      </div>
+
+      <!-- On-Screen Touch Keyboard -->
+      <div class="vkbd" id="vkbd" aria-label="Keyboard Layar Sentuh"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <h3 id="confirm-title">Konfirmasi</h3>
+      <p id="confirm-msg"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" id="confirm-cancel">Batal</button>
+        <button class="btn btn-danger" id="confirm-ok">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Text Input Modal (for New Teaching Program name, avoids window.prompt in Kiosk) -->
+  <div class="modal-backdrop hidden" id="name-modal" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <h3 id="name-modal-title">Buat Program Baru</h3>
+      <p id="name-modal-sub">Masukkan nama program teaching:</p>
+      <input type="text" class="teach-input" id="name-modal-input" maxlength="64" placeholder="Mis. Gending Lancaran 1" style="width:100%;margin-bottom:14px;" />
+      <div class="confirm-actions">
+        <button class="btn btn-outline" id="name-modal-cancel">Batal</button>
+        <button class="btn btn-primary" id="name-modal-ok">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/stl_loader.js"></script>
+  <script src="/static/viewer3d.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/robot_ui.js"></script>
+  <script src="/static/teach_ui.js"></script>
+  <script src="/static/camera_ui.js"></script>
+</body>
+</html>

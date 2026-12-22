@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Gamelanku project",
+  "description": {"": "Play the eight-joint Gamelanku visual tapping demo."},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

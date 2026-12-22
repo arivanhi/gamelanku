@@ -1,0 +1,54 @@
+{
+  "fusion_file_id": "urn:adsk.wipprod:dm.lineage:11xDytrIQwmG9U6MNRsXAQ",
+  "fusion_folder": "gamelanku",
+  "document_name": "Gamelanku - Dual Arm 8DOF - Upright Shoulders v3",
+  "meshes": {
+    "base_link": {
+      "bodies": 45,
+      "triangles": 3436
+    },
+    "saron_link": {
+      "bodies": 15,
+      "triangles": 660
+    },
+    "left_shoulder_mount_link": {
+      "bodies": 16,
+      "triangles": 672
+    },
+    "left_upper_arm_link": {
+      "bodies": 17,
+      "triangles": 1136
+    },
+    "left_forearm_link": {
+      "bodies": 16,
+      "triangles": 1376
+    },
+    "left_tool_link": {
+      "bodies": 17,
+      "triangles": 1154
+    },
+    "right_shoulder_mount_link": {
+      "bodies": 16,
+      "triangles": 672
+    },
+    "right_upper_arm_link": {
+      "bodies": 17,
+      "triangles": 1136
+    },
+    "right_forearm_link": {
+      "bodies": 16,
+      "triangles": 1376
+    },
+    "right_tool_link": {
+      "bodies": 17,
+      "triangles": 1154
+    },
+    "saron_stand_link": {
+      "bodies": 7,
+      "triangles": 84
+    }
+  },
+  "total_triangles": 12856,
+  "dae_units": "meters; URDF mesh scale 1 1 1",
+  "stl_units": "millimeters; use scale .001 .001 .001"
+}

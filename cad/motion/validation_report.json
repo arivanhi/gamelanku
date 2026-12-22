@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "duration_s": 24.41,
+  "keyframes": 44,
+  "fusion_frames_compared": 246,
+  "max_tool_origin_difference_m": 0.0005327468348351904,
+  "max_head_lowest_z_difference_m": 0.0004832536735815407,
+  "max_rotation_matrix_difference": 0.0018083865677899769,
+  "sampled_max_speed_rad_s": 2.26868880715035,
+  "sampled_min_bar_plane_clearance_m": 0.002616147915601885,
+  "contacts": [
+    {
+      "arm": "right",
+      "bar": 1,
+      "head_contact_world_m": [
+        0.13999999999999901,
+        -0.1019999999999996,
+        0.19099999999999812
+      ]
+    },
+    {
+      "arm": "left",
+      "bar": 7,
+      "head_contact_world_m": [
+        0.13999999999999982,
+        0.10199999999999945,
+        0.19100000000000045
+      ]
+    },
+    {
+      "arm": "right",
+      "bar": 2,
+      "head_contact_world_m": [
+        0.13999999999999888,
+        -0.06799999999999964,
+        0.19099999999999814
+      ]
+    },
+    {
+      "arm": "left",
+      "bar": 6,
+      "head_contact_world_m": [
+        0.13999999999999985,
+        0.06799999999999956,
+        0.19100000000000056
+      ]
+    },
+    {
+      "arm": "right",
+      "bar": 3,
+      "head_contact_world_m": [
+        0.1399999999999988,
+        -0.033999999999999704,
+        0.19099999999999842
+      ]
+    },
+    {
+      "arm": "left",
+      "bar": 5,
+      "head_contact_world_m": [
+        0.1399999999999998,
+        0.03399999999999963,
+        0.1910000000000003
+      ]
+    },
+    {
+      "arm": "right",
+      "bar": 4,
+      "head_contact_world_m": [
+        0.13999999999999868,
+        1.457167719820518e-16,
+        0.19099999999999845
+      ]
+    }
+  ],
+  "hammer_strokes": [
+    {
+      "arm": "right",
+      "bar": 1,
+      "wrist_swing_deg": 34.37746770784939,
+      "head_lift_m": 0.06795826527322518,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    },
+    {
+      "arm": "left",
+      "bar": 7,
+      "wrist_swing_deg": 34.37746770784939,
+      "head_lift_m": 0.0679582652732259,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    },
+    {
+      "arm": "right",
+      "bar": 2,
+      "wrist_swing_deg": 34.3774677078494,
+      "head_lift_m": 0.06753141122508408,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    },
+    {
+      "arm": "left",
+      "bar": 6,
+      "wrist_swing_deg": 34.37746770784939,
+      "head_lift_m": 0.06753141122508466,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    },
+    {
+      "arm": "right",
+      "bar": 3,
+      "wrist_swing_deg": 34.3774677078494,
+      "head_lift_m": 0.06685891373735478,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    },
+    {
+      "arm": "left",
+      "bar": 5,
+      "wrist_swing_deg": 34.37746770784939,
+      "head_lift_m": 0.06685891373735545,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    },
+    {
+      "arm": "right",
+      "bar": 4,
+      "wrist_swing_deg": 34.377467707849384,
+      "head_lift_m": 0.06575969707827412,
+      "proximal_joints_stationary": true,
+      "immediate_rebound": true
+    }
+  ],
+  "scope": "visual kinematics; impact velocity reversal is an animation model, not a hardware trajectory"
+}
